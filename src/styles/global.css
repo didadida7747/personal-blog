@@ -11,3 +11,87 @@
     ui-monospace, "Cascadia Code", Consolas, "JetBrains Mono", "Courier New",
     monospace;
 }
+
+/* ===== 文章正文排版（.prose）=====
+   Markdown 渲染出来的元素拿不到 Astro 的 scoped 属性，
+   所以这些样式必须写在全局 CSS 里，不能放在组件的 <style> 中 */
+.prose {
+  font-size: 1.0625rem; /* 17px，满足字号 ≥16px */
+  line-height: 1.8;     /* 满足行高 ≥1.8 */
+}
+.prose > * + * {
+  margin-top: 1em; /* 相邻块之间统一留白 */
+}
+.prose h2,
+.prose h3 {
+  font-weight: 700;
+  line-height: 1.4;
+  margin-top: 2em;
+}
+.prose h2 {
+  font-size: 1.375rem;
+}
+.prose h3 {
+  font-size: 1.125rem;
+}
+.prose a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.prose ul,
+.prose ol {
+  padding-left: 1.5em;
+}
+.prose ul {
+  list-style: disc;
+}
+.prose ol {
+  list-style: decimal;
+}
+.prose li + li {
+  margin-top: 0.4em;
+}
+.prose blockquote {
+  border-left: 3px solid #d4d4d4; /* neutral-300 */
+  color: #525252;                 /* neutral-600 */
+  padding-left: 1em;
+}
+.prose code {
+  background: #f5f5f5; /* neutral-100 */
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  padding: 0.15em 0.4em;
+}
+.prose pre {
+  border-radius: 8px;
+  font-size: 0.875rem;
+  line-height: 1.7;
+  overflow-x: auto;
+  padding: 1em 1.25em;
+}
+.prose pre code {
+  background: none;
+  padding: 0;
+}
+.prose table {
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  width: 100%;
+}
+.prose th,
+.prose td {
+  border: 1px solid #d4d4d4;
+  padding: 0.5em 0.75em;
+  text-align: left;
+}
+.prose th {
+  background: #f5f5f5;
+}
+.prose hr {
+  border-color: #e5e5e5;
+  margin-block: 2.5em;
+}
+.prose img {
+  border-radius: 8px;
+}

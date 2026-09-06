@@ -8,4 +8,8 @@ export default defineConfig({
   vite: {
     plugins: [tailwindcss()],
   },
+  // 注：实测 Astro 7.3.1 的原生 Markdown 管线会忽略 markdown.shikiConfig
+  // （换 dracula / themes 双主题都不生效），代码块固定使用内置的
+  // github-dark 主题。它高亮正常，且在亮/暗两种页面模式下都可读，
+  // 等后续 Astro 版本修复后再配置亮/暗双主题。
 });
