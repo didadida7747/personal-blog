@@ -9,7 +9,11 @@ interface Props {
 }
 
 const { title, description = '欢欢的个人博客与作品集' } = Astro.props;
-const navItems = [{ href: '/', label: '首页' }];
+const navItems = [
+  { href: '/', label: '首页' },
+  { href: '/blog/', label: '文章' },
+  { href: '/about/', label: '关于' },
+];
 ---
 
 <!doctype html>
@@ -21,19 +25,44 @@ const navItems = [{ href: '/', label: '首页' }];
     <meta name="generator" content={Astro.generator} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>
+    <!-- 必须在首帧绘制前执行：手动选择优先于系统偏好。
+         若放到外部 JS 文件，暗色用户会先看到白屏再变黑（闪烁） -->
+    <script is:inline>
+      (() => {
+        const saved = localStorage.getItem('theme');
+        const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (saved === 'dark' || (!saved && systemDark)) {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
   </head>
-  <body class="flex min-h-screen flex-col bg-white font-sans text-neutral-900 antialiased">
-    <header class="border-b border-neutral-200">
+  <body class="flex min-h-screen flex-col bg-white font-sans text-neutral-900 antialiased dark:bg-neutral-950 dark:text-neutral-100">
+    <header class="border-b border-neutral-200 dark:border-neutral-800">
       <div class="mx-auto flex h-14 w-full max-w-4xl items-center justify-between px-4">
         <a href="/" class="font-mono text-lg font-bold tracking-tight">欢欢</a>
-        <nav class="flex gap-5 text-sm">
+        <nav class="flex items-center gap-5 text-sm">
           {
             navItems.map((item) => (
-              <a href={item.href} class="text-neutral-600 hover:text-neutral-900">
+              <a href={item.href} class="text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100">
                 {item.label}
               </a>
             ))
           }
+          <button
+            id="theme-toggle"
+            aria-label="切换亮/暗模式"
+            class="rounded p-1 text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100"
+          >
+            <!-- 亮色模式下显示月亮（点它进入暗色），暗色模式显示太阳 -->
+            <svg class="h-5 w-5 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+            <svg class="hidden h-5 w-5 dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+            </svg>
+          </button>
         </nav>
       </div>
     </header>
@@ -42,10 +71,18 @@ const navItems = [{ href: '/', label: '首页' }];
       <slot />
     </main>
 
-    <footer class="border-t border-neutral-200">
-      <div class="mx-auto w-full max-w-4xl px-4 py-6 text-sm text-neutral-500">
+    <footer class="border-t border-neutral-200 dark:border-neutral-800">
+      <div class="mx-auto w-full max-w-4xl px-4 py-6 text-sm text-neutral-500 dark:text-neutral-400">
         © {new Date().getFullYear()} 欢欢 · Nobody，不止于此
       </div>
     </footer>
+
+    <script>
+      // 点击切换 <html> 上的 .dark 类，并把用户选择写进 localStorage（刷新后仍生效）
+      document.getElementById('theme-toggle')?.addEventListener('click', () => {
+        const dark = document.documentElement.classList.toggle('dark');
+        localStorage.setItem('theme', dark ? 'dark' : 'light');
+      });
+    </script>
   </body>
 </html>

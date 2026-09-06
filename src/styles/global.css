@@ -1,6 +1,11 @@
 /* Tailwind v4 是 CSS-first 配置：这一行完成引入，没有旧版的 tailwind.config.js */
 @import "tailwindcss";
 
+/* 把 dark: 变体从「跟随系统」改成「跟随 <html> 上的 .dark 类」。
+   手动切换按钮就是增删这个类；跟随系统的默认值由 BaseLayout 里的
+   内联脚本在首帧绘制前设置（避免暗色用户看到白屏闪烁） */
+@custom-variant dark (&:where(.dark, .dark *));
+
 /* @theme 是 v4 的配置入口：覆盖字体变量后，font-sans / font-mono
    这两个工具类就会用下面这套字体（中文用系统字体，保证加载快） */
 @theme {
@@ -64,6 +69,9 @@
   padding: 0.15em 0.4em;
 }
 .prose pre {
+  /* 代码块是 Shiki 的内置 github-dark 主题（暗色），加一圈边框
+     让它在亮色页面和暗色页面上都有清晰边界 */
+  border: 1px solid #30363d;
   border-radius: 8px;
   font-size: 0.875rem;
   line-height: 1.7;
@@ -94,4 +102,23 @@
 }
 .prose img {
   border-radius: 8px;
+}
+
+/* ===== .prose 的暗色模式覆盖（手动写的 CSS 要自己加 .dark 前缀）===== */
+.dark .prose blockquote {
+  border-color: #404040; /* neutral-700 */
+  color: #a3a3a3;        /* neutral-400 */
+}
+.dark .prose code {
+  background: #262626; /* neutral-800 */
+}
+.dark .prose th,
+.dark .prose td {
+  border-color: #404040;
+}
+.dark .prose th {
+  background: #262626;
+}
+.dark .prose hr {
+  border-color: #262626;
 }

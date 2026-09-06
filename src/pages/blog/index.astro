@@ -17,15 +17,15 @@ const fmtDate = (d: Date) =>
   <ul class="mt-2">
     {
       posts.map((post) => (
-        <li class="border-b border-neutral-200 py-5">
+        <li class="border-b border-neutral-200 py-5 dark:border-neutral-800">
           <a href={`/blog/${post.id}/`} class="group block">
             <div class="flex items-baseline justify-between gap-4">
               <h2 class="font-medium group-hover:underline">{post.data.title}</h2>
-              <time class="shrink-0 font-mono text-sm text-neutral-500">
+              <time class="shrink-0 font-mono text-sm text-neutral-500 dark:text-neutral-400">
                 {fmtDate(post.data.pubDate)}
               </time>
             </div>
-            <p class="mt-1.5 text-sm leading-relaxed text-neutral-600">
+            <p class="mt-1.5 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
               {post.data.description}
             </p>
           </a>
