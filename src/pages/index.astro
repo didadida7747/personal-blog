@@ -1,22 +1,42 @@
 ---
-// Phase 0 验收页：只用来验证 Astro + Tailwind 流水线是否打通，Phase 1 会重写成真正的首页
-import '../styles/global.css';
+// 首页：一句自我介绍 + 最新文章列表
+// 「最新文章」现在是占位数据，Phase 2 会换成从 Content Collections 动态读取
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+// 占位文章：标题/日期与 Phase 2 要写的三篇示例文章保持一致，到时无缝替换
+const latestPosts = [
+  { href: '/blog/why-astro/', title: '为什么我选择 Astro 搭博客', pubDate: '2026-09-05' },
+  { href: '/blog/cpp-to-frontend/', title: 'CS100 的 C++，和前端有什么关系', pubDate: '2026-09-02' },
+  { href: '/blog/dev-env/', title: '我的开发环境：Windows + Git Bash', pubDate: '2026-08-28' },
+];
+
+const fmtDate = (d: string) =>
+  new Date(d).toLocaleDateString('zh-CN', { year: 'numeric', month: 'long', day: 'numeric' });
 ---
 
-<html lang="zh-CN">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>欢欢的博客</title>
-  </head>
-  <body class="bg-white text-neutral-900 antialiased">
-    <main class="mx-auto max-w-2xl px-4 py-16">
-      <h1 class="font-mono text-3xl font-bold">欢欢</h1>
-      <p class="mt-2 text-neutral-500">Nobody，不止于此</p>
-      <p class="mt-8 leading-loose">
-        如果这行文字是黑字白底、上面的标题用了等宽字体、内容居中且限宽，
-        说明 Astro 和 Tailwind 都已经正常工作。
-      </p>
-    </main>
-  </body>
-</html>
+<BaseLayout title="欢欢的博客">
+  <section class="py-8">
+    <h1 class="font-mono text-3xl font-bold tracking-tight">欢欢</h1>
+    <p class="mt-3 text-lg font-medium">Nobody，不止于此。</p>
+    <p class="mt-2 max-w-prose leading-relaxed text-neutral-600">
+      我是欢欢，大二 CS 学生。CS100 教我用 C++ 思考，现在我试着用 Web
+      的方式表达——这个博客既是名片，也是我的前端作业本。
+    </p>
+  </section>
+
+  <section class="py-6">
+    <h2 class="font-mono text-sm tracking-widest text-neutral-500">最新文章</h2>
+    <ul class="mt-4">
+      {
+        latestPosts.map((post) => (
+          <li class="border-b border-neutral-200 py-4">
+            <a href={post.href} class="flex items-baseline justify-between gap-4">
+              <span class="font-medium">{post.title}</span>
+              <time class="shrink-0 font-mono text-sm text-neutral-500">{fmtDate(post.pubDate)}</time>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</BaseLayout>
