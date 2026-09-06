@@ -4,6 +4,11 @@ import tailwindcss from '@tailwindcss/vite';
 
 // https://astro.build/config
 export default defineConfig({
+  // GitHub Pages 项目站点：部署在 https://didadida7747.github.io/personal-blog/
+  // site 是最终访问域名，base 是子路径——两者必须和真实部署位置一致，
+  // 否则所有以 / 开头的站内链接、样式、脚本都会 404
+  site: 'https://didadida7747.github.io',
+  base: '/personal-blog',
   // Tailwind v4 通过 Vite 插件接入 Astro（旧版用的 @astrojs/tailwind 已废弃）
   vite: {
     plugins: [tailwindcss()],
