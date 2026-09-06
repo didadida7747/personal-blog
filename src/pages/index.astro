@@ -1,17 +1,14 @@
 ---
-// 首页：一句自我介绍 + 最新文章列表
-// 「最新文章」现在是占位数据，Phase 2 会换成从 Content Collections 动态读取
+// 首页：一句自我介绍 + 最新文章（从 Content Collections 取最新 3 篇）
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
 
-// 占位文章：标题/日期与 Phase 2 要写的三篇示例文章保持一致，到时无缝替换
-const latestPosts = [
-  { href: '/blog/why-astro/', title: '为什么我选择 Astro 搭博客', pubDate: '2026-09-05' },
-  { href: '/blog/cpp-to-frontend/', title: 'CS100 的 C++，和前端有什么关系', pubDate: '2026-09-02' },
-  { href: '/blog/dev-env/', title: '我的开发环境：Windows + Git Bash', pubDate: '2026-08-28' },
-];
+const latestPosts = (await getCollection('blog'))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 3);
 
-const fmtDate = (d: string) =>
-  new Date(d).toLocaleDateString('zh-CN', { year: 'numeric', month: 'long', day: 'numeric' });
+const fmtDate = (d: Date) =>
+  d.toLocaleDateString('zh-CN', { year: 'numeric', month: 'long', day: 'numeric' });
 ---
 
 <BaseLayout title="欢欢的博客">
@@ -25,14 +22,19 @@ const fmtDate = (d: string) =>
   </section>
 
   <section class="py-6">
-    <h2 class="font-mono text-sm tracking-widest text-neutral-500">最新文章</h2>
+    <div class="flex items-baseline justify-between">
+      <h2 class="font-mono text-sm tracking-widest text-neutral-500">最新文章</h2>
+      <a href="/blog/" class="text-sm text-neutral-500 hover:text-neutral-900">全部文章 →</a>
+    </div>
     <ul class="mt-4">
       {
         latestPosts.map((post) => (
           <li class="border-b border-neutral-200 py-4">
-            <a href={post.href} class="flex items-baseline justify-between gap-4">
-              <span class="font-medium">{post.title}</span>
-              <time class="shrink-0 font-mono text-sm text-neutral-500">{fmtDate(post.pubDate)}</time>
+            <a href={`/blog/${post.id}/`} class="flex items-baseline justify-between gap-4">
+              <span class="font-medium">{post.data.title}</span>
+              <time class="shrink-0 font-mono text-sm text-neutral-500">
+                {fmtDate(post.data.pubDate)}
+              </time>
             </a>
           </li>
         ))
