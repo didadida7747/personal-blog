@@ -1,0 +1,2 @@
+/* Tailwind v4 是 CSS-first 配置：这一行就完成引入，没有旧版的 tailwind.config.js */
+@import "tailwindcss";
