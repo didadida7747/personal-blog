@@ -1,39 +1,52 @@
 ---
-// 文章列表页：从 Content Collections 读取全部文章，按发布日期倒序
+// 归档页：全部文章按年份分组，简化列表样式
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
 
-// getCollection('blog') 返回集合里所有文章；valueOf() 把 Date 变成可比较的时间戳
 const posts = (await getCollection('blog')).sort(
   (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
 );
 
-const fmtDate = (d: Date) =>
-  d.toLocaleDateString('zh-CN', { year: 'numeric', month: 'long', day: 'numeric' });
-
 // 站内链接统一加部署子路径前缀
 const withBase = (p: string) => `${import.meta.env.BASE_URL}${p}`;
+
+// 按年份分组：Map 的 key 是年份，value 是该年的文章数组
+const byYear = new Map<number, typeof posts>();
+for (const post of posts) {
+  const year = post.data.pubDate.getFullYear();
+  if (!byYear.has(year)) byYear.set(year, []);
+  byYear.get(year)!.push(post);
+}
 ---
 
-<BaseLayout title="文章 · 欢欢的博客">
-  <h1 class="py-4 font-mono text-2xl font-bold tracking-tight">文章</h1>
-  <ul class="mt-2">
+<BaseLayout title="归档 · 欢欢的博客">
+  <div class="mx-auto w-full max-w-4xl px-4 py-8">
+    <h1 class="flex items-center gap-3 py-4 font-mono text-2xl font-bold">
+      <span class="inline-block h-7 w-1.5 rounded-sm bg-accent"></span>
+      归档
+    </h1>
+
     {
-      posts.map((post) => (
-        <li class="border-b border-neutral-200 py-5 dark:border-neutral-800">
-          <a href={withBase(`/blog/${post.id}/`)} class="group block">
-            <div class="flex items-baseline justify-between gap-4">
-              <h2 class="font-medium group-hover:underline">{post.data.title}</h2>
-              <time class="shrink-0 font-mono text-sm text-neutral-500 dark:text-neutral-400">
-                {fmtDate(post.data.pubDate)}
-              </time>
-            </div>
-            <p class="mt-1.5 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
-              {post.data.description}
-            </p>
-          </a>
-        </li>
+      [...byYear.entries()].map(([year, list]) => (
+        <section class="mt-8">
+          <h2 class="font-mono text-xl font-bold">{year} <span class="text-sm font-normal text-ink/50">共 {list.length} 篇</span></h2>
+          <ul class="mt-4 space-y-3">
+            {list.map((post) => (
+              <li>
+                <a
+                  href={withBase(`/blog/${post.id}/`)}
+                  class="group flex items-center justify-between gap-4 rounded-lg border-2 border-ink bg-paper px-4 py-3 shadow-hard-sm transition-[transform,box-shadow] duration-150 hover:-translate-y-0.5 hover:bg-accent/20 hover:shadow-none"
+                >
+                  <span class="font-medium group-hover:underline">{post.data.title}</span>
+                  <time datetime={post.data.pubDate.toISOString()} class="shrink-0 font-mono text-sm text-ink/60">
+                    {post.data.pubDate.toISOString().slice(0, 10)}
+                  </time>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
       ))
     }
-  </ul>
+  </div>
 </BaseLayout>

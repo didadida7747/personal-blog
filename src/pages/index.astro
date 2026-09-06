@@ -1,47 +1,126 @@
 ---
-// 首页：一句自我介绍 + 最新文章（从 Content Collections 取最新 3 篇）
+// 首页：像素风横幅 + 左侧个人卡片/公告 + 右侧文章卡片流
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PostCard from '../components/PostCard.astro';
 import { getCollection } from 'astro:content';
 
-const latestPosts = (await getCollection('blog'))
-  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
-  .slice(0, 3);
-
-const fmtDate = (d: Date) =>
-  d.toLocaleDateString('zh-CN', { year: 'numeric', month: 'long', day: 'numeric' });
-
-// 站内链接统一加部署子路径前缀
-const withBase = (p: string) => `${import.meta.env.BASE_URL}${p}`;
+// 按发布日期倒序展示全部文章
+const posts = (await getCollection('blog')).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
 ---
 
 <BaseLayout title="欢欢的博客">
-  <section class="py-8">
-    <h1 class="font-mono text-3xl font-bold tracking-tight">欢欢</h1>
-    <p class="mt-3 text-lg font-medium">Nobody，不止于此。</p>
-    <p class="mt-2 max-w-prose leading-relaxed text-neutral-600 dark:text-neutral-400">
-      我是欢欢，大二 CS 学生。CS100 教我用 C++ 思考，现在我试着用 Web
-      的方式表达——这个博客既是名片，也是我的前端作业本。
-    </p>
+  <!-- 像素风横幅：纯 SVG 手绘（渐变天空 + 太阳 + 山脉 + 电线杆），零图片素材 -->
+  <section class="relative border-b-2 border-ink" aria-label="博客横幅">
+    <svg
+      class="block h-52 w-full sm:h-64"
+      viewBox="0 0 1200 320"
+      preserveAspectRatio="xMidYMid slice"
+      shape-rendering="crispEdges"
+      aria-hidden="true"
+    >
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#3b3560"></stop>
+          <stop offset="45%" stop-color="#8a4d7e"></stop>
+          <stop offset="78%" stop-color="#e08a54"></stop>
+          <stop offset="100%" stop-color="#f4c06d"></stop>
+        </linearGradient>
+      </defs>
+      <!-- 天空 -->
+      <rect width="1200" height="320" fill="url(#sky)"></rect>
+      <!-- 太阳 -->
+      <circle cx="820" cy="168" r="78" fill="#fdf2cf"></circle>
+      <rect x="742" y="150" width="156" height="4" fill="#e08a54"></rect>
+      <rect x="742" y="182" width="156" height="4" fill="#e08a54"></rect>
+      <!-- 飞鸟（像素小横条） -->
+      <rect x="300" y="86" width="12" height="4" fill="#241f38"></rect>
+      <rect x="316" y="82" width="8" height="4" fill="#241f38"></rect>
+      <rect x="520" y="60" width="12" height="4" fill="#241f38"></rect>
+      <rect x="536" y="56" width="8" height="4" fill="#241f38"></rect>
+      <rect x="150" y="120" width="10" height="4" fill="#241f38"></rect>
+      <!-- 远山（亮紫） -->
+      <path
+        d="M0 236 h70 v-34 h60 v-14 h70 v28 h70 v-38 h70 v20 h80 v-30 h70 v40 h70 v-24 h70 v12 h80 v-32 h70 v24 h70 v-12 h80 v36 h70 v-20 h80 v40 H0 Z"
+        fill="#5a4a78"></path>
+      <!-- 近山（暗紫） -->
+      <path
+        d="M0 282 h90 v-30 h80 v-16 h90 v26 h90 v-36 h80 v18 h90 v-28 h90 v34 h80 v-20 h90 v12 h90 v-26 h80 v30 h90 v-14 h80 v34 H0 Z"
+        fill="#38304e"></path>
+      <!-- 地面 -->
+      <rect y="294" width="1200" height="26" fill="#221c33"></rect>
+      <!-- 草丛像素点 -->
+      <rect x="120" y="288" width="8" height="8" fill="#b7c94b"></rect>
+      <rect x="420" y="290" width="8" height="8" fill="#7ea03c"></rect>
+      <rect x="700" y="288" width="8" height="8" fill="#b7c94b"></rect>
+      <rect x="980" y="290" width="8" height="8" fill="#7ea03c"></rect>
+      <!-- 电线杆与电线 -->
+      <rect x="1058" y="130" width="8" height="164" fill="#16121f"></rect>
+      <rect x="1034" y="146" width="56" height="6" fill="#16121f"></rect>
+      <rect x="1042" y="166" width="40" height="5" fill="#16121f"></rect>
+      <path d="M1034 149 C 850 180 600 176 380 196 S 60 210 0 200" stroke="#16121f" stroke-width="3" fill="none"></path>
+      <path d="M1042 169 C 880 196 640 192 420 210 S 90 224 0 214" stroke="#16121f" stroke-width="2" fill="none"></path>
+    </svg>
+
+    <!-- 标题与标语浮层 -->
+    <div class="absolute inset-0 flex flex-col items-center justify-center gap-4 px-4">
+      <h1 class="font-mono text-3xl font-bold text-cream [text-shadow:3px_3px_0_#17130b] sm:text-5xl">
+        欢欢的博客
+      </h1>
+      <p class="w-full max-w-md rounded-lg border-2 border-ink bg-accent py-1.5 text-center font-medium text-accent-ink shadow-hard-sm">
+        Nobody，不止于此。
+      </p>
+    </div>
   </section>
 
-  <section class="py-6">
-    <div class="flex items-baseline justify-between">
-      <h2 class="font-mono text-sm tracking-widest text-neutral-500 dark:text-neutral-400">最新文章</h2>
-      <a href={withBase('/blog/')} class="text-sm text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100">全部文章 →</a>
+  <!-- 内容区：左 300px 侧栏 + 右侧文章流（窄屏时侧栏排到文章上方） -->
+  <div class="mx-auto grid w-full max-w-6xl gap-8 px-4 py-8 lg:grid-cols-[300px_minmax(0,1fr)]">
+    <aside class="space-y-6">
+      <!-- 个人卡片 -->
+      <div class="rounded-xl border-2 border-ink bg-paper p-5 text-center shadow-hard">
+        <div class="relative mx-auto h-32 w-32">
+          <div class="flex h-full w-full items-center justify-center rounded-xl border-2 border-ink bg-accent shadow-hard-sm">
+            <span class="text-6xl font-bold text-accent-ink">欢</span>
+          </div>
+          <span class="absolute -left-3 -top-2 rounded border-2 border-ink bg-paper px-1.5 py-0.5 font-mono text-[10px]">v0.1</span>
+        </div>
+        <h2 class="mt-4 font-mono text-2xl font-bold">欢欢</h2>
+        <p class="mt-2 text-sm leading-relaxed text-ink/75">
+          Nobody，不止于此。<br />
+          大二 CS 学生，用 C++ 思考，<br />
+          正在用 Web 表达。
+        </p>
+        <div class="mt-4 flex justify-center gap-3">
+          <a
+            href="https://github.com/didadida7747"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub 主页"
+            class="rounded-lg border-2 border-ink bg-paper p-2 shadow-hard-sm transition-[transform,box-shadow] duration-150 hover:-translate-y-0.5 hover:bg-accent hover:shadow-none"
+          >
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.35.77 1.05.77 2.12 0 1.53-.01 2.76-.01 3.14 0 .3.2.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"></path>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- 公告卡片 -->
+      <div class="rounded-xl border-2 border-ink bg-paper p-5 shadow-hard">
+        <h3 class="flex items-center gap-2 font-bold">
+          <span class="inline-block h-5 w-1.5 rounded-sm bg-accent"></span>
+          公告
+        </h3>
+        <p class="mt-2 text-sm leading-relaxed text-ink/80">
+          博客正式上线！全站代码手写（Astro 7 + Tailwind v4）。二期待办：评论、搜索、RSS。
+        </p>
+      </div>
+    </aside>
+
+    <!-- 文章卡片流 -->
+    <div class="space-y-6">
+      {posts.map((post) => <PostCard post={post} />)}
     </div>
-    <ul class="mt-4">
-      {
-        latestPosts.map((post) => (
-          <li class="border-b border-neutral-200 py-4 dark:border-neutral-800">
-            <a href={withBase(`/blog/${post.id}/`)} class="flex items-baseline justify-between gap-4">
-              <span class="font-medium">{post.data.title}</span>
-              <time class="shrink-0 font-mono text-sm text-neutral-500 dark:text-neutral-400">
-                {fmtDate(post.data.pubDate)}
-              </time>
-            </a>
-          </li>
-        ))
-      }
-    </ul>
-  </section>
+  </div>
 </BaseLayout>
