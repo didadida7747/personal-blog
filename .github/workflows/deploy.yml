@@ -22,7 +22,7 @@ jobs:
       - name: 安装依赖并构建
         uses: withastro/action@v3
         with:
-          nodeVersion: 24
+          node-version: 24
   deploy:
     needs: build # 等 build 成功后才部署
     runs-on: ubuntu-latest
