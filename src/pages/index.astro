@@ -2,12 +2,10 @@
 // 首页：像素风横幅 + 左侧个人卡片/公告 + 右侧文章卡片流
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PostCard from '../components/PostCard.astro';
-import { getCollection } from 'astro:content';
+import { getPublishedPosts } from '../utils/blog';
 
-// 按发布日期倒序展示全部文章
-const posts = (await getCollection('blog')).sort(
-  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
-);
+// 按发布日期倒序展示全部已发布文章（草稿/定时文章线上隐藏）
+const posts = await getPublishedPosts();
 ---
 
 <BaseLayout title="欢欢的博客">

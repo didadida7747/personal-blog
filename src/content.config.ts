@@ -13,6 +13,7 @@ const blog = defineCollection({
     pubDate: z.coerce.date(), // 自动把 "2026-09-05" 这类字符串转成 Date
     description: z.string(),
     tags: z.array(z.string()).default([]),
+    draft: z.boolean().default(false), // 草稿：本地可见，线上隐藏
   }),
 });
 

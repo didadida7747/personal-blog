@@ -17,6 +17,7 @@ const withBase = (p: string) => `${import.meta.env.BASE_URL}${p}`;
 const navItems = [
   { href: withBase('/'), label: '首页' },
   { href: withBase('/blog/'), label: '文章' },
+  { href: withBase('/projects/'), label: '项目' },
   { href: withBase('/about/'), label: '关于' },
 ];
 ---
@@ -28,6 +29,13 @@ const navItems = [
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <meta name="generator" content={Astro.generator} />
+    <!-- 分享到社交平台时的预览信息（Open Graph 协议） -->
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site).href} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site).href} />
+    <meta name="twitter:card" content="summary" />
     <link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL}/favicon.svg`} />
     <title>{title}</title>
     <!-- 必须在首帧绘制前执行：手动选择优先于系统偏好。
@@ -52,7 +60,8 @@ const navItems = [
           class="flex shrink-0 items-center gap-1.5 rounded-lg border-2 border-ink bg-paper px-2.5 py-1.5 shadow-hard-sm transition-[transform,box-shadow] duration-150 hover:-translate-y-0.5 hover:shadow-none sm:gap-2 sm:px-3"
         >
           <span class="inline-block h-4 w-4 rounded-sm border-2 border-ink bg-accent"></span>
-          <span class="font-mono text-base font-bold">欢欢</span>
+          <!-- 手机上只留图标不放文字，给四个导航按钮腾地方 -->
+          <span class="hidden font-mono text-base font-bold sm:inline">欢欢</span>
         </a>
 
         <nav class="flex min-w-0 items-center gap-1.5 overflow-x-auto sm:gap-2">
@@ -105,11 +114,13 @@ const navItems = [
     <!-- 黑色页脚，米白文字 -->
     <footer class="border-t-2 border-ink bg-ink text-cream">
       <div class="mx-auto w-full max-w-6xl px-4 py-6 text-center font-mono text-sm">
-        © {new Date().getFullYear()} 欢欢 · Nobody，不止于此
+        © {new Date().getFullYear()} 欢欢 · Nobody，不止于此 ·
+        <a href={withBase('/rss.xml')} class="underline hover:opacity-70">RSS</a>
       </div>
     </footer>
 
-    <script>
+    <!-- is:inline：不做打包，原样输出。脚本只有几行，换取在一切浏览器（包括内嵌浏览器）里都确定执行 -->
+    <script is:inline>
       // 点击切换 <html> 上的 .dark 类，并把用户选择写进 localStorage（刷新后仍生效）
       document.getElementById('theme-toggle')?.addEventListener('click', () => {
         const dark = document.documentElement.classList.toggle('dark');

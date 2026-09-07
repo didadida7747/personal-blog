@@ -1,11 +1,10 @@
 ---
 // 归档页：全部文章按年份分组，简化列表样式
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { getCollection } from 'astro:content';
+import { getPublishedPosts } from '../../utils/blog';
 
-const posts = (await getCollection('blog')).sort(
-  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
-);
+// 统一走发布过滤入口（草稿/定时文章线上隐藏）
+const posts = await getPublishedPosts();
 
 // 站内链接统一加部署子路径前缀
 const withBase = (p: string) => `${import.meta.env.BASE_URL}${p}`;

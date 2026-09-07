@@ -1,0 +1,45 @@
+{
+  "fetchedAt": "2026-09-07",
+  "repos": [
+    {
+      "name": "hengxue",
+      "description": "衡学 Study Balance — 学习管理应用（今日总览 / 任务 / 日历 / 负载 / 专注模式）",
+      "language": "JavaScript",
+      "stars": 0,
+      "url": "https://github.com/didadida7747/hengxue",
+      "updatedAt": "2026-09-06"
+    },
+    {
+      "name": "STM32-EnvMonitor",
+      "description": "一个基于STM32F103的多传感器环境监控终端",
+      "language": "C",
+      "stars": 0,
+      "url": "https://github.com/didadida7747/STM32-EnvMonitor",
+      "updatedAt": "2026-09-01"
+    },
+    {
+      "name": "personal-blog",
+      "description": "欢欢的个人博客（Astro + Tailwind v4 手写，学习版）",
+      "language": "Astro",
+      "stars": 0,
+      "url": "https://github.com/didadida7747/personal-blog",
+      "updatedAt": "2026-09-07"
+    },
+    {
+      "name": "mizuki-blog",
+      "description": "欢欢的博客（成熟应用版，基于 LyraVoid/Mizuki 主题）",
+      "language": "Astro",
+      "stars": 0,
+      "url": "https://github.com/didadida7747/mizuki-blog",
+      "updatedAt": "2026-09-07"
+    },
+    {
+      "name": "ink-blog",
+      "description": "欢欢的博客（水墨风，Astro 7 + Tailwind v4 手写）",
+      "language": "Astro",
+      "stars": 0,
+      "url": "https://github.com/didadida7747/ink-blog",
+      "updatedAt": "2026-09-07"
+    }
+  ]
+}
