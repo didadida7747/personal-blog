@@ -17,10 +17,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: 拉取代码
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       # Astro 官方 Action：自动安装依赖并执行 npm run build
       - name: 安装依赖并构建
-        uses: withastro/action@v3
+        uses: withastro/action@v6
         with:
           node-version: 24
   deploy:
@@ -32,4 +32,4 @@ jobs:
     steps:
       - name: 部署到 GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
