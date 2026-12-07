@@ -254,6 +254,65 @@ const deployTargets = [
         </a>
       </div>
 
+      <!-- 界面实拍截图（支持点击灯箱放大） -->
+      <div class="mt-5 grid gap-5 sm:grid-cols-2">
+        <figure class="group overflow-hidden rounded-xl border-2 border-ink bg-cream shadow-hard-sm transition-[transform,box-shadow] duration-150 hover:-translate-y-0.5 hover:shadow-hard">
+          <button
+            type="button"
+            data-lightbox-src={withBase('/lab/bead-studio-pattern.png')}
+            data-lightbox-title="豆格工坊 · 超清施工图纸与用豆清单"
+            data-lightbox-note="温暖手作纸感工作台：矢量清晰色号、每 5 格辅助线、标准 221 色筛选与右侧单色高亮清单。"
+            class="block w-full cursor-zoom-in overflow-hidden border-b-2 border-ink bg-[#F6F1E8] text-left"
+          >
+            <img
+              src={withBase('/lab/bead-studio-pattern.png')}
+              alt="豆格工坊施工图纸与用豆清单界面截图"
+              loading="lazy"
+              class="aspect-16/10 w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
+            />
+          </button>
+          <figcaption class="p-3.5">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-bold text-sm">超清施工图纸 · 工作台全貌</h3>
+              <span class="shrink-0 rounded border-2 border-ink bg-accent px-1.5 py-0.5 font-mono text-[11px] font-bold text-accent-ink">
+                施工视图
+              </span>
+            </div>
+            <p class="mt-1.5 text-xs leading-relaxed text-ink/75">
+              温暖米白纸感 + 右侧可收起用豆清单，点色号高亮定位、轻点画布锁定十字防串行。
+            </p>
+          </figcaption>
+        </figure>
+
+        <figure class="group overflow-hidden rounded-xl border-2 border-ink bg-cream shadow-hard-sm transition-[transform,box-shadow] duration-150 hover:-translate-y-0.5 hover:shadow-hard">
+          <button
+            type="button"
+            data-lightbox-src={withBase('/lab/bead-studio-ironed.png')}
+            data-lightbox-title="豆格工坊 · 满烫无孔融合成片预览"
+            data-lightbox-note="一键切换满烫无孔成品预期：模拟 150℃ 熨烫热熔后无缝融为一体的哑光塑料片质感。"
+            class="block w-full cursor-zoom-in overflow-hidden border-b-2 border-ink bg-[#F6F1E8] text-left"
+          >
+            <img
+              src={withBase('/lab/bead-studio-ironed.png')}
+              alt="豆格工坊满烫无孔成品预览界面截图"
+              loading="lazy"
+              class="aspect-16/10 w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
+            />
+          </button>
+          <figcaption class="p-3.5">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-bold text-sm">满烫无孔 · 成品预期仿真</h3>
+              <span class="shrink-0 rounded border-2 border-ink bg-cream px-1.5 py-0.5 font-mono text-[11px] font-bold text-ink">
+                烫平视图
+              </span>
+            </div>
+            <p class="mt-1.5 text-xs leading-relaxed text-ink/75">
+              零缝隙熔合成片 + 微哑光表面质感，动手拼豆前就能提前看到真实成品效果。
+            </p>
+          </figcaption>
+        </figure>
+      </div>
+
       <div class="mt-5 grid gap-3 sm:grid-cols-3">
         <div class="rounded-lg border-2 border-ink bg-cream p-3.5">
           <p class="font-mono text-xs font-bold text-ink/60">解决的真痛点</p>

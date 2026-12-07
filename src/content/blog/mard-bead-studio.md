@@ -8,6 +8,10 @@ tags: [开源, 前端, 工具, 拼豆]
 > **在线体验**：[豆格工坊 · MARD 拼豆图纸工作台](https://didadida7747.github.io/mard-bead-studio/)（纯浏览器本地处理，照片不上传服务器）  
 > **开源仓库**：[didadida7747/mard-bead-studio](https://github.com/didadida7747/mard-bead-studio)
 
+![豆格工坊超清施工图纸与用豆清单工作台](../../assets/bead-studio-pattern.png)
+
+![豆格工坊满烫无孔融合成片预览效果](../../assets/bead-studio-ironed.png)
+
 之前手里有一套自己攒的 Python 拼豆脚本，能出 MARD 色号图纸，但真正拿着 iPad 拼豆时有几个避不开的痛点：裁图得靠命令行猜比例坐标、旧环境下的 3×5 点阵色号字糊成一团、默认跑全色卡经常配出一堆拼豆小店压根没有的特殊豆。
 
 今天花两小时把它做成了一个纯前端开源小工具，主要记几条**真上手实测才暴露出来的坑和取舍**。
