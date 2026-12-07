@@ -2,12 +2,10 @@
 // 归档页：全部文章按年份分组，简化列表样式
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getPublishedPosts } from '../../utils/blog';
+import { withBase } from '../../utils/url';
 
 // 统一走发布过滤入口（草稿/定时文章线上隐藏）
 const posts = await getPublishedPosts();
-
-// 站内链接统一加部署子路径前缀
-const withBase = (p: string) => `${import.meta.env.BASE_URL}${p}`;
 
 // 按年份分组：Map 的 key 是年份，value 是该年的文章数组
 const byYear = new Map<number, typeof posts>();

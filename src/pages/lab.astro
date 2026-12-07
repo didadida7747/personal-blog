@@ -1,0 +1,261 @@
+---
+// AI 作品橱窗页：/lab/，集中展示多模态视觉/短片实验与工程部署产物
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../utils/url';
+
+const artworks = [
+  {
+    src: withBase('/lab/drone-swarm-poster.webp'),
+    title: '破晓神光 · 群峰蜂群',
+    tag: '定妆主视觉',
+    note: '丁达尔金色光束切过群峰，无人机蜂群如墨河蜿蜒穿谷，去除一切赛博蓝激光土味。',
+  },
+  {
+    src: withBase('/lab/drone-swarm-cloudsea.webp'),
+    title: '青绿云海 · 弯月启航',
+    tag: '镜头 A 原画',
+    note: '水墨淡青层次叠加厚重云海，作为 19 秒短片开场图生视频的静态关键帧。',
+  },
+  {
+    src: withBase('/lab/drone-swarm-tyndall.webp'),
+    title: '冷暖对冲 · 穿云列阵',
+    tag: '镜头 B 备选',
+    note: '冷青峭壁与暖金破晓云海形成强对比，俯视角拉出百架级蜂群纵深编队。',
+  },
+  {
+    src: withBase('/lab/drone-swarm-twilight.webp'),
+    title: '暮色峡谷 · 星河微光',
+    tag: '夜景延展',
+    note: '黄昏冷蓝调下蜂群点亮微弱暖灯，像峡谷间流动的星河与流萤。',
+  },
+];
+
+const deployTargets = [
+  {
+    name: 'GitHub Pages',
+    route: '子路径 /personal-blog/',
+    mechanism: 'git push → GitHub Actions 自动构建',
+    pros: '零配置免费、与仓库深度绑定',
+    note: '国内直连偶发慢/抖动；项目页需处理 base 子路径',
+  },
+  {
+    name: 'Vercel / Cloudflare Pages',
+    route: '根路径 /（独立域名）',
+    mechanism: '连接 GitHub 仓库 → 全球边缘 CDN 自动发布',
+    pros: '自带 PR 预览链接、自动 HTTPS、边缘加速',
+    note: '静态站点免运维体验的天花板，适合作品集主力托管',
+  },
+  {
+    name: '阿里云 ECS（自建 Nginx）',
+    route: '根路径 /（公网 IP / 域名）',
+    mechanism: '本地 astro build → scp 上传 dist/ → Nginx 静态托管',
+    pros: '国内秒开无需梯子、100% 掌控服务器与后端 API',
+    note: '需要自己管安全组、Nginx 配置与自动化脚本',
+  },
+];
+---
+
+<BaseLayout
+  title="AI 作品橱窗 · 欢欢的博客"
+  description="欢欢的 AI 探索实验舱作品集：AI 短片、东方山水无人机蜂群视觉画廊与多云工程部署实验。"
+>
+  <div class="mx-auto w-full max-w-5xl px-4 py-8 space-y-10">
+    <!-- 顶部标题区 -->
+    <header class="rounded-xl border-2 border-ink bg-paper p-6 shadow-hard sm:p-8">
+      <div class="flex flex-wrap items-center gap-2 font-mono text-xs">
+        <span class="rounded border-2 border-ink bg-accent px-2 py-0.5 font-bold text-accent-ink">
+          AI 探索实验舱
+        </span>
+        <span class="rounded border-2 border-ink bg-cream px-2 py-0.5 text-ink/80">
+          2026-12 · 持续更新
+        </span>
+      </div>
+      <h1 class="mt-4 font-mono text-2xl font-bold tracking-tight sm:text-4xl">
+        AI 作品橱窗
+      </h1>
+      <p class="mt-3 max-w-2xl text-sm leading-relaxed text-ink/80 sm:text-base">
+        告别只聊攻略不动手——这里只放真实产出的非纯文本作品：能播放的短片、经过多轮审美迭代的视觉定妆图，以及真正推上公网跑起来的工程站点。
+      </p>
+    </header>
+
+    <!-- 作品 01：19s AI 电影短片 -->
+    <section class="rounded-xl border-2 border-ink bg-paper p-5 shadow-hard sm:p-7">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <h2 class="flex items-center gap-3 text-xl font-bold sm:text-2xl">
+          <span class="inline-block h-6 w-1.5 rounded-sm bg-accent"></span>
+          01 · 东方山水无人机蜂群（19s 短片）
+        </h2>
+        <div class="flex flex-wrap gap-2 font-mono text-xs">
+          <span class="rounded border-2 border-ink bg-accent px-2 py-0.5 font-bold text-accent-ink">🌱 L1 Demo</span>
+          <span class="rounded border-2 border-ink bg-cream px-2 py-0.5">Veo 双镜头</span>
+          <span class="rounded border-2 border-ink bg-cream px-2 py-0.5">FFmpeg 叠化</span>
+        </div>
+      </div>
+
+      <p class="mt-3 text-sm leading-relaxed text-ink/75">
+        从自研东方山水蜂群定妆图出发，经 Veo 图生视频生成「青绿云海开场」与「破晓神光高潮」双镜头，最后由 FFmpeg 做平滑叠化与电影片头封装。
+      </p>
+
+      <div class="mt-5 overflow-hidden rounded-xl border-2 border-ink bg-ink shadow-hard-sm">
+        <video
+          controls
+          playsinline
+          preload="metadata"
+          poster={withBase('/lab/drone-swarm-poster.webp')}
+          class="aspect-video w-full bg-black object-cover"
+        >
+          <source src={withBase('/lab/drone-swarm-19s.mp4')} type="video/mp4" />
+          你的浏览器暂不支持 HTML5 视频播放。
+        </video>
+      </div>
+
+      <div class="mt-5 grid gap-3 sm:grid-cols-3">
+        <div class="rounded-lg border-2 border-ink bg-cream p-3.5">
+          <p class="font-mono text-xs font-bold text-ink/60">流水线</p>
+          <p class="mt-1 text-sm text-ink/85">3 轮抽卡定妆图 → 双镜头图生视频 → FFmpeg 叠化加片头</p>
+        </div>
+        <div class="rounded-lg border-2 border-ink bg-cream p-3.5">
+          <p class="font-mono text-xs font-bold text-ink/60">一手体感</p>
+          <p class="mt-1 text-sm text-ink/85">静态山水图动起来运镜极其稳定，原生风声与嗡鸣直接拉满大片感</p>
+        </div>
+        <div class="rounded-lg border-2 border-ink bg-cream p-3.5">
+          <p class="font-mono text-xs font-bold text-ink/60">下一步冲 L2</p>
+          <p class="mt-1 text-sm text-ink/85">多镜头分镜叙事、多视频模型同题盲测，或叠加 Remotion 代码动效</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 作品 02：东方山水无人机蜂群视觉画廊 -->
+    <section class="rounded-xl border-2 border-ink bg-paper p-5 shadow-hard sm:p-7">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <h2 class="flex items-center gap-3 text-xl font-bold sm:text-2xl">
+          <span class="inline-block h-6 w-1.5 rounded-sm bg-accent"></span>
+          02 · 视觉抽卡精选画廊（4 幅定妆图）
+        </h2>
+        <span class="font-mono text-xs text-ink/60">点击图片查看大图 · 沉淀为 /ai-draw 工作流</span>
+      </div>
+
+      <p class="mt-3 text-sm leading-relaxed text-ink/75">
+        严格执行「限时 + 3 轮漏斗（广度探路 → 大刀砍错 → 质感抛光）」：第一轮清掉 AI 默认的蓝激光网格土味，第二轮拿掉破坏意境的前景特写单机，最终锁定克制的东方山水与硬核群智编队结合。
+      </p>
+
+      <div class="mt-5 grid gap-5 sm:grid-cols-2">
+        {
+          artworks.map((art) => (
+            <figure class="group overflow-hidden rounded-xl border-2 border-ink bg-cream shadow-hard-sm transition-[transform,box-shadow] duration-150 hover:-translate-y-0.5 hover:shadow-hard">
+              <button
+                type="button"
+                data-lightbox-src={art.src}
+                data-lightbox-title={art.title}
+                data-lightbox-note={art.note}
+                class="block w-full cursor-zoom-in overflow-hidden border-b-2 border-ink bg-ink text-left"
+              >
+                <img
+                  src={art.src}
+                  alt={art.title}
+                  loading="lazy"
+                  class="aspect-video w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                />
+              </button>
+              <figcaption class="p-4">
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="font-bold">{art.title}</h3>
+                  <span class="shrink-0 rounded border-2 border-ink bg-accent px-1.5 py-0.5 font-mono text-[11px] font-bold text-accent-ink">
+                    {art.tag}
+                  </span>
+                </div>
+                <p class="mt-2 text-sm leading-relaxed text-ink/75">{art.note}</p>
+              </figcaption>
+            </figure>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- 作品 03：本站多平台部署对比实验 -->
+    <section class="rounded-xl border-2 border-ink bg-paper p-5 shadow-hard sm:p-7">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <h2 class="flex items-center gap-3 text-xl font-bold sm:text-2xl">
+          <span class="inline-block h-6 w-1.5 rounded-sm bg-accent"></span>
+          03 · 工程实测：同一套 Astro 站点的三种公网部署方式
+        </h2>
+        <span class="rounded border-2 border-ink bg-accent px-2 py-0.5 font-mono text-xs font-bold text-accent-ink">
+          2026-12-07 实操中
+        </span>
+      </div>
+
+      <p class="mt-3 text-sm leading-relaxed text-ink/75">
+        这套博客本身就是一次工程实验：通过环境变量自适应 <code class="rounded border border-ink/20 bg-cream px-1.5 py-0.5 font-mono text-xs">base</code> 路径，同时部署到 GitHub Pages、云端 PaaS（Vercel / Cloudflare Pages）与阿里云 ECS 自建 Nginx，直接对比构建流程与国内访问体感。
+      </p>
+
+      <div class="mt-5 grid gap-4 md:grid-cols-3">
+        {
+          deployTargets.map((t) => (
+            <div class="flex flex-col justify-between rounded-xl border-2 border-ink bg-cream p-4 shadow-hard-sm">
+              <div>
+                <h3 class="font-mono text-base font-bold">{t.name}</h3>
+                <p class="mt-1 font-mono text-xs text-ink/60">{t.route}</p>
+                <p class="mt-3 text-sm leading-relaxed text-ink/85">
+                  <strong>机制：</strong>{t.mechanism}
+                </p>
+                <p class="mt-2 text-sm leading-relaxed text-ink/85">
+                  <strong>亮点：</strong>{t.pros}
+                </p>
+              </div>
+              <p class="mt-3 border-t border-ink/15 pt-2.5 text-xs leading-relaxed text-ink/65">
+                {t.note}
+              </p>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+  </div>
+
+  <!-- 原生轻量灯箱（点击画廊图片放大） -->
+  <dialog
+    id="lab-lightbox"
+    class="m-auto max-h-[92vh] w-[94vw] max-w-5xl rounded-xl border-2 border-ink bg-paper p-3 text-ink shadow-hard backdrop:bg-black/75 sm:p-4"
+  >
+    <div class="flex items-center justify-between gap-3 pb-3">
+      <div>
+        <h3 id="lightbox-title" class="font-bold"></h3>
+        <p id="lightbox-note" class="mt-0.5 text-xs text-ink/70"></p>
+      </div>
+      <button
+        id="lightbox-close"
+        type="button"
+        class="shrink-0 rounded-lg border-2 border-ink bg-accent px-3 py-1 font-mono text-xs font-bold text-accent-ink shadow-hard-sm hover:-translate-y-0.5"
+      >
+        关闭 ESC
+      </button>
+    </div>
+    <img id="lightbox-img" src="" alt="" class="max-h-[75vh] w-full rounded-lg border-2 border-ink object-contain bg-black" />
+  </dialog>
+
+  <script is:inline>
+    (() => {
+      const dialog = document.getElementById('lab-lightbox');
+      const img = document.getElementById('lightbox-img');
+      const title = document.getElementById('lightbox-title');
+      const note = document.getElementById('lightbox-note');
+      const closeBtn = document.getElementById('lightbox-close');
+      if (!dialog || !img || !title || !note) return;
+
+      document.querySelectorAll('[data-lightbox-src]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          img.setAttribute('src', btn.getAttribute('data-lightbox-src') || '');
+          img.setAttribute('alt', btn.getAttribute('data-lightbox-title') || '');
+          title.textContent = btn.getAttribute('data-lightbox-title') || '';
+          note.textContent = btn.getAttribute('data-lightbox-note') || '';
+          dialog.showModal();
+        });
+      });
+
+      closeBtn?.addEventListener('click', () => dialog.close());
+      dialog.addEventListener('click', (e) => {
+        if (e.target === dialog) dialog.close();
+      });
+    })();
+  </script>
+</BaseLayout>

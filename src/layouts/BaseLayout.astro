@@ -2,6 +2,7 @@
 // 全站骨架：所有页面都套这个壳，header/footer 只在这里写一次
 // Props 类似构造函数参数：每个页面把自己的 title、description 传进来
 import '../styles/global.css';
+import { withBase } from '../utils/url';
 
 interface Props {
   title: string;
@@ -10,12 +11,9 @@ interface Props {
 
 const { title, description = '欢欢的个人博客与作品集' } = Astro.props;
 
-// 帮手函数：给站内链接加上部署子路径前缀（GitHub Pages 项目站点部署在
-// /personal-blog/ 下，import.meta.env.BASE_URL 就是这个子路径）
-const withBase = (p: string) => `${import.meta.env.BASE_URL}${p}`;
-
 const navItems = [
   { href: withBase('/'), label: '首页' },
+  { href: withBase('/lab/'), label: '橱窗' },
   { href: withBase('/blog/'), label: '文章' },
   { href: withBase('/projects/'), label: '项目' },
   { href: withBase('/about/'), label: '关于' },
@@ -36,7 +34,7 @@ const navItems = [
     <meta property="og:type" content="website" />
     <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site).href} />
     <meta name="twitter:card" content="summary" />
-    <link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL}/favicon.svg`} />
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
     <title>{title}</title>
     <!-- 必须在首帧绘制前执行：手动选择优先于系统偏好。
          若放到外部 JS 文件，暗色用户会先看到白屏再变黑（闪烁） -->

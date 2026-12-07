@@ -3,6 +3,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PostCard from '../components/PostCard.astro';
 import { getPublishedPosts } from '../utils/blog';
+import { withBase } from '../utils/url';
 
 // 按发布日期倒序展示全部已发布文章（草稿/定时文章线上隐藏）
 const posts = await getPublishedPosts();
@@ -82,12 +83,12 @@ const posts = await getPublishedPosts();
             <div class="flex h-full w-full items-center justify-center rounded-xl border-2 border-ink bg-accent shadow-hard-sm">
               <span class="text-4xl font-bold text-accent-ink sm:text-6xl">欢</span>
             </div>
-            <span class="absolute -left-2 -top-2 rounded border-2 border-ink bg-paper px-1 py-0.5 font-mono text-[10px] sm:-left-3 sm:px-1.5">v0.1</span>
+            <span class="absolute -left-2 -top-2 rounded border-2 border-ink bg-paper px-1 py-0.5 font-mono text-[10px] sm:-left-3 sm:px-1.5">v0.2</span>
           </div>
           <div class="min-w-0">
             <h2 class="font-mono text-xl font-bold sm:mt-4 sm:text-2xl">欢欢</h2>
             <p class="mt-1 text-sm leading-relaxed text-ink/75 sm:mt-2">
-              Nobody，不止于此。大二 CS 学生，用 C++ 思考，正在用 Web 表达。
+              Nobody，不止于此。西电大二，电子信息 × AI 应用开发，边造东西边记录。
             </p>
           </div>
         </div>
@@ -110,16 +111,62 @@ const posts = await getPublishedPosts();
       <div class="rounded-xl border-2 border-ink bg-paper p-5 shadow-hard">
         <h3 class="flex items-center gap-2 font-bold">
           <span class="inline-block h-5 w-1.5 rounded-sm bg-accent"></span>
-          公告
+          正在折腾
         </h3>
         <p class="mt-2 text-sm leading-relaxed text-ink/80">
-          博客正式上线！全站代码手写（Astro 7 + Tailwind v4）。二期待办：评论、搜索、RSS。
+          v0.2 上线 <strong>AI 作品橱窗</strong>，收录 19s 东方山水无人机蜂群短片与多云部署实测。
         </p>
+        <div class="mt-3 flex flex-wrap gap-2">
+          <a
+            href={withBase('/lab/')}
+            class="inline-flex items-center gap-1 rounded-lg border-2 border-ink bg-accent px-3 py-1 font-mono text-xs font-bold text-accent-ink shadow-hard-sm transition-transform hover:-translate-y-0.5"
+          >
+            进入橱窗 →
+          </a>
+          <a
+            href={withBase('/now/')}
+            class="inline-flex items-center gap-1 rounded-lg border-2 border-ink bg-cream px-3 py-1 font-mono text-xs font-bold shadow-hard-sm transition-transform hover:-translate-y-0.5"
+          >
+            Now 状态
+          </a>
+        </div>
       </div>
     </aside>
 
-    <!-- 文章卡片流 -->
+    <!-- 右侧主内容：精选橱窗入口 + 文章卡片流 -->
     <div class="space-y-6">
+      <a
+        href={withBase('/lab/')}
+        class="group block overflow-hidden rounded-xl border-2 border-ink bg-paper shadow-hard transition-[transform,box-shadow] duration-150 hover:-translate-y-0.5 hover:shadow-hard-sm"
+      >
+        <div class="grid sm:grid-cols-[240px_minmax(0,1fr)]">
+          <div class="relative overflow-hidden border-b-2 border-ink bg-ink sm:border-r-2 sm:border-b-0">
+            <img
+              src={withBase('/lab/drone-swarm-poster.webp')}
+              alt="东方山水无人机蜂群定妆主视觉"
+              class="h-44 w-full object-cover transition-transform duration-300 group-hover:scale-105 sm:h-full"
+            />
+            <span class="absolute top-2.5 left-2.5 rounded border-2 border-ink bg-accent px-2 py-0.5 font-mono text-[11px] font-bold text-accent-ink">
+              NEW · AI 作品橱窗
+            </span>
+          </div>
+          <div class="flex flex-col justify-between p-4 sm:p-5">
+            <div>
+              <h2 class="text-lg font-bold group-hover:underline sm:text-xl">
+                东方山水 · 无人机蜂群（19s AI 短片 + 视觉画廊）
+              </h2>
+              <p class="mt-2 text-sm leading-relaxed text-ink/75">
+                3 轮限时抽卡锁定东方山水意境 + Veo 双镜头图生视频 + FFmpeg 叠化成片，附本站 GitHub Pages / PaaS / 阿里云 ECS 多云部署对比。
+              </p>
+            </div>
+            <div class="mt-4 flex items-center justify-between font-mono text-xs text-ink/60">
+              <span>2026-12 · 实验舱持续更新</span>
+              <span class="font-bold text-ink group-hover:translate-x-0.5 transition-transform">在线看片与画廊 →</span>
+            </div>
+          </div>
+        </div>
+      </a>
+
       {posts.map((post) => <PostCard post={post} />)}
     </div>
   </div>

@@ -1,12 +1,11 @@
 import rss from '@astrojs/rss';
 import { getPublishedPosts } from '../utils/blog';
+import { getSiteRoot } from '../utils/url';
 
 // RSS 订阅源：构建时生成 /rss.xml
 export async function GET(context) {
   const posts = await getPublishedPosts();
-  // BASE_URL 是 base 路径（/personal-blog）；必须补上尾斜杠，
-  // 否则 new URL('blog/x', '…/personal-blog') 会把 personal-blog 当文件名替换掉
-  const siteRoot = new URL(import.meta.env.BASE_URL + '/', context.site).href;
+  const siteRoot = getSiteRoot(context.site);
 
   return rss({
     title: '欢欢的博客',
