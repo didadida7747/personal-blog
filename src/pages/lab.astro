@@ -210,6 +210,65 @@ const deployTargets = [
         }
       </div>
     </section>
+
+    <!-- 作品 04：豆格工坊 MARD 拼豆图纸工作台 -->
+    <section class="rounded-xl border-2 border-ink bg-paper p-5 shadow-hard sm:p-7">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <h2 class="flex items-center gap-3 text-xl font-bold sm:text-2xl">
+          <span class="inline-block h-6 w-1.5 rounded-sm bg-accent"></span>
+          04 · 豆格工坊（MARD 拼豆图纸工作台）
+        </h2>
+        <div class="flex flex-wrap gap-2 font-mono text-xs">
+          <span class="rounded border-2 border-ink bg-accent px-2 py-0.5 font-bold text-accent-ink">🌱 L1 Demo</span>
+          <span class="rounded border-2 border-ink bg-cream px-2 py-0.5">Vite + React</span>
+          <span class="rounded border-2 border-ink bg-cream px-2 py-0.5">纯前端零上传</span>
+        </div>
+      </div>
+
+      <p class="mt-3 text-sm leading-relaxed text-ink/75">
+        把原本的命令行拼豆脚本升级成打开即用的纯前端工具：支持 <strong>MARD 标准 221 色</strong>自动避开小店常缺的特殊豆、单色缺货一键现货顶替、CIELAB 人眼色差与相近色块合并、满烫无孔融合预览，以及面向 iPad 看图拼豆的超清矢量色号与行列十字防串行。
+      </p>
+
+      <div class="mt-4 flex flex-wrap gap-3 font-mono text-xs">
+        <a
+          href="https://didadida7747.github.io/mard-bead-studio/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 rounded-lg border-2 border-ink bg-accent px-4 py-2 font-bold text-accent-ink shadow-hard-sm transition-transform hover:-translate-y-0.5"
+        >
+          ↗ 在线打开豆格工坊
+        </a>
+        <a
+          href="https://github.com/didadida7747/mard-bead-studio"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 rounded-lg border-2 border-ink bg-cream px-4 py-2 font-bold text-ink shadow-hard-sm transition-transform hover:-translate-y-0.5"
+        >
+          GitHub 开源仓库
+        </a>
+        <a
+          href={withBase('/blog/mard-bead-studio/')}
+          class="inline-flex items-center gap-1.5 rounded-lg border-2 border-ink bg-paper px-4 py-2 font-bold text-ink shadow-hard-sm transition-transform hover:-translate-y-0.5"
+        >
+          阅读项目随笔 →
+        </a>
+      </div>
+
+      <div class="mt-5 grid gap-3 sm:grid-cols-3">
+        <div class="rounded-lg border-2 border-ink bg-cream p-3.5">
+          <p class="font-mono text-xs font-bold text-ink/60">解决的真痛点</p>
+          <p class="mt-1 text-sm text-ink/85">告别模糊点阵色号、命令行盲猜裁图坐标，以及小店缺 P/Q/R/T/Y/ZG 特殊豆配不了的窘境</p>
+        </div>
+        <div class="rounded-lg border-2 border-ink bg-cream p-3.5">
+          <p class="font-mono text-xs font-bold text-ink/60">真实踩坑与取舍</p>
+          <p class="mt-1 text-sm text-ink/85">修掉画布指针捕获吃按钮与 StrictMode 滚轮飞偏；重做零缝隙满烫效果；砍掉画笔等伪需求</p>
+        </div>
+        <div class="rounded-lg border-2 border-ink bg-cream p-3.5">
+          <p class="font-mono text-xs font-bold text-ink/60">下一步 v2 方向</p>
+          <p class="mt-1 text-sm text-ink/85">告别浅层 AI 壳子，往「语义分区差异化配豆（五官高保真、背景压平）」与「AI 平涂底图重绘」升级</p>
+        </div>
+      </div>
+    </section>
   </div>
 
   <!-- 原生轻量灯箱（点击画廊图片放大） -->
