@@ -30,6 +30,68 @@ const artworks = [
   },
 ];
 
+const openSourceProjects = [
+  {
+    name: 'harness-classroom',
+    title: 'Harness 交互式课堂',
+    badge: 'Pyodide 在线可玩 · 85/85 断言',
+    stack: 'Pyodide 0.26.4 · 原生 JS · 零构建',
+    summary:
+      '把真实可跑的 Python Agent Harness 塞进纯静态网页：5 大章节步进播放器、4 旋钮自由配比台、AST 受限直调窗与全命令沙箱，免装环境直接动手撞破每个护栏。',
+    repoUrl: 'https://github.com/didadida7747/harness-classroom',
+    demoUrl: 'https://didadida7747.github.io/harness-classroom/',
+    demoLabel: '↗ 在线打开课堂',
+  },
+  {
+    name: 'agent-harness-lab',
+    title: 'Agent 引擎可视化实验室',
+    badge: '73/73 单测 · 原生 MCP · 四视图',
+    stack: '纯 Python 标准库 · 13 模块原生 ESM',
+    summary:
+      '零第三方依赖手写多智能体运行时内核（主循环、三段权限门、5 类 Hooks、上下文微压缩、递归子代理、原生 stdio MCP），以 17 种事件契约驱动动效星图 / 螺旋时间轴 / 泳道 / 瀑布四视图。',
+    repoUrl: 'https://github.com/didadida7747/agent-harness-lab',
+  },
+  {
+    name: 'agent-bench',
+    title: 'Agent Harness 评测飞轮',
+    badge: '9 任务 85 断言 · 5/5 变异杀死',
+    stack: '纯 Python 标准库 · AST 变异引擎',
+    summary:
+      '开箱即跑的 Agent 评测飞轮：内置只读被测基准，支持多策略 A/B 记分牌并列对比、金丝雀沙箱越界校验与 AST 作用域精准变异自检，验证“评测系统自己也能抓出缺陷”。',
+    repoUrl: 'https://github.com/didadida7747/agent-bench',
+  },
+  {
+    name: 'knowledge-engine',
+    title: 'Knowledge Engine 混合 RAG 引擎',
+    badge: '80,340 块 · BM25 69× 加速 · 64/64 单测',
+    stack: 'FastAPI · SQLite WAL · ChromaDB · ONNX',
+    summary:
+      '面向个人多源知识库的本地混合检索问答系统：向量化 BM25（Top-30 选排 0.24ms）+ 语义向量 RRF 融合 + 三层信噪比治理 + 带原文引用溯源与在线备份灾备加固。',
+    repoUrl: 'https://github.com/didadida7747/knowledge-engine',
+  },
+];
+
+const openSourceGallery = [
+  {
+    src: withBase('/lab/harness-classroom-preview.png'),
+    title: 'Harness 交互式课堂 · 三栏步进实验台',
+    tag: '在线可玩',
+    note: '浏览器内 Pyodide 真跑 Python Harness：步进回放、权限门沙盘、实时水位曲线与断网降级。',
+  },
+  {
+    src: withBase('/lab/agent-harness-lab-banner.jpg'),
+    title: 'Agent Harness Lab · 四视图实时观测台',
+    tag: '核心代表作',
+    note: '同一条 17 事件 JSON 流驱动动效星图、螺旋时间轴、多泳道与 Langfuse 风瀑布图。',
+  },
+  {
+    src: withBase('/lab/knowledge-engine-search.png'),
+    title: 'Knowledge Engine · 8 万块混合 RAG 实拍',
+    tag: '混合检索',
+    note: '直答卡 + 检索管线透明度徽章（BM25 → 向量 → RRF → 信噪比加权 → MMR）零依赖前端。',
+  },
+];
+
 const deployTargets = [
   {
     name: 'GitHub Pages',
@@ -216,33 +278,49 @@ const deployTargets = [
       <div class="flex flex-wrap items-center justify-between gap-3">
         <h2 class="flex items-center gap-3 text-xl font-bold sm:text-2xl">
           <span class="inline-block h-6 w-1.5 rounded-sm bg-accent"></span>
-          04 · 豆格工坊（MARD 拼豆图纸工作台）
+          04 · 豆格工坊（MARD 拼豆图纸工作台 v2）
         </h2>
         <div class="flex flex-wrap gap-2 font-mono text-xs">
-          <span class="rounded border-2 border-ink bg-accent px-2 py-0.5 font-bold text-accent-ink">🌱 L1 Demo</span>
-          <span class="rounded border-2 border-ink bg-cream px-2 py-0.5">Vite + React</span>
+          <span class="rounded border-2 border-ink bg-accent px-2 py-0.5 font-bold text-accent-ink">🚀 L2 进阶</span>
+          <span class="rounded border-2 border-ink bg-cream px-2 py-0.5">TRAE 创造力大赛完赛</span>
           <span class="rounded border-2 border-ink bg-cream px-2 py-0.5">纯前端零上传</span>
         </div>
       </div>
 
       <p class="mt-3 text-sm leading-relaxed text-ink/75">
-        把原本的命令行拼豆脚本升级成打开即用的纯前端工具：支持 <strong>MARD 标准 221 色</strong>自动避开小店常缺的特殊豆、单色缺货一键现货顶替、CIELAB 人眼色差与相近色块合并、满烫无孔融合预览，以及面向 iPad 看图拼豆的超清矢量色号与行列十字防串行。
+        从 v1 进化到 v2 参赛成品：覆盖 <strong>MARD 标准 221 色</strong>避缺色与现货顶替、CIELAB 人眼色差合并、满烫无孔融合预览，并新增<strong>双轨智能去背景 + 修补画笔（镂空直省 50% 豆子）</strong>、Auto-Crop、AI 语义 ROI 五官 3× 护色与 60fps 左右滑杆对比。
       </p>
 
       <div class="mt-4 flex flex-wrap gap-3 font-mono text-xs">
         <a
-          href="https://didadida7747.github.io/mard-bead-studio/"
+          href="https://37royewgttjy87eirnj.traesite.cn/"
           target="_blank"
           rel="noopener noreferrer"
           class="inline-flex items-center gap-1.5 rounded-lg border-2 border-ink bg-accent px-4 py-2 font-bold text-accent-ink shadow-hard-sm transition-transform hover:-translate-y-0.5"
         >
-          ↗ 在线打开豆格工坊
+          ↗ 在线打开豆格工坊 v2
+        </a>
+        <a
+          href="https://www.bilibili.com/video/BV1EpSbz9E3t/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 rounded-lg border-2 border-ink bg-cream px-4 py-2 font-bold text-ink shadow-hard-sm transition-transform hover:-translate-y-0.5"
+        >
+          ▶ B站 1080p 演示视频
+        </a>
+        <a
+          href="https://didadida7747.github.io/mard-bead-studio/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 rounded-lg border-2 border-ink bg-paper px-4 py-2 font-bold text-ink shadow-hard-sm transition-transform hover:-translate-y-0.5"
+        >
+          v1 线上版
         </a>
         <a
           href="https://github.com/didadida7747/mard-bead-studio"
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex items-center gap-1.5 rounded-lg border-2 border-ink bg-cream px-4 py-2 font-bold text-ink shadow-hard-sm transition-transform hover:-translate-y-0.5"
+          class="inline-flex items-center gap-1.5 rounded-lg border-2 border-ink bg-paper px-4 py-2 font-bold text-ink shadow-hard-sm transition-transform hover:-translate-y-0.5"
         >
           GitHub 开源仓库
         </a>
@@ -323,9 +401,100 @@ const deployTargets = [
           <p class="mt-1 text-sm text-ink/85">修掉画布指针捕获吃按钮与 StrictMode 滚轮飞偏；重做零缝隙满烫效果；砍掉画笔等伪需求</p>
         </div>
         <div class="rounded-lg border-2 border-ink bg-cream p-3.5">
-          <p class="font-mono text-xs font-bold text-ink/60">下一步 v2 方向</p>
-          <p class="mt-1 text-sm text-ink/85">告别浅层 AI 壳子，往「语义分区差异化配豆（五官高保真、背景压平）」与「AI 平涂底图重绘」升级</p>
+          <p class="font-mono text-xs font-bold text-ink/60">v2 完赛与下一步冲 L3</p>
+          <p class="mt-1 text-sm text-ink/85">已落地去背景省豆 50%、AI 语义五官护色与 TRAE 大赛交卷；后续回收赛果并投小红书测真实玩家流量</p>
         </div>
+      </div>
+    </section>
+
+    <!-- 作品 05：Agent Harness 开源三件套 + 混合 RAG 知识引擎（四仓公网矩阵） -->
+    <section class="rounded-xl border-2 border-ink bg-paper p-5 shadow-hard sm:p-7">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <h2 class="flex items-center gap-3 text-xl font-bold sm:text-2xl">
+          <span class="inline-block h-6 w-1.5 rounded-sm bg-accent"></span>
+          05 · Agent Harness 开源三件套 &amp; 混合 RAG 引擎（4 仓公网矩阵）
+        </h2>
+        <div class="flex flex-wrap gap-2 font-mono text-xs">
+          <span class="rounded border-2 border-ink bg-accent px-2 py-0.5 font-bold text-accent-ink">🏆 L3 开源交付</span>
+          <span class="rounded border-2 border-ink bg-cream px-2 py-0.5">MIT License</span>
+          <span class="rounded border-2 border-ink bg-cream px-2 py-0.5">2026-12-26 上线</span>
+        </div>
+      </div>
+
+      <p class="mt-3 text-sm leading-relaxed text-ink/75">
+        全部经过深度架构审计、并发与安全边界加固、全量回归验收与开箱脱敏后集中推上 GitHub：从<strong>浏览器交互课堂</strong>、<strong>四视图多智能体引擎</strong>、<strong>AST 变异评测飞轮</strong>到<strong>8 万块本地混合 RAG 知识引擎</strong>，每仓均附完整重构验收报告（<code>docs/REFACTOR_REPORT.md</code>）。
+      </p>
+
+      <div class="mt-5 grid gap-4 md:grid-cols-2">
+        {
+          openSourceProjects.map((proj) => (
+            <article class="flex flex-col justify-between rounded-xl border-2 border-ink bg-cream p-4 shadow-hard-sm">
+              <div>
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <h3 class="font-mono text-base font-bold">{proj.title}</h3>
+                  <span class="rounded border-2 border-ink bg-accent px-1.5 py-0.5 font-mono text-[11px] font-bold text-accent-ink">
+                    {proj.badge}
+                  </span>
+                </div>
+                <p class="mt-1 font-mono text-xs text-ink/60">{proj.name} · {proj.stack}</p>
+                <p class="mt-2.5 text-sm leading-relaxed text-ink/85">{proj.summary}</p>
+              </div>
+              <div class="mt-4 flex flex-wrap gap-2.5 font-mono text-xs">
+                {proj.demoUrl && (
+                  <a
+                    href={proj.demoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1 rounded-lg border-2 border-ink bg-accent px-3 py-1.5 font-bold text-accent-ink shadow-hard-sm transition-transform hover:-translate-y-0.5"
+                  >
+                    {proj.demoLabel}
+                  </a>
+                )}
+                <a
+                  href={proj.repoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1 rounded-lg border-2 border-ink bg-paper px-3 py-1.5 font-bold text-ink shadow-hard-sm transition-transform hover:-translate-y-0.5"
+                >
+                  GitHub 仓库 →
+                </a>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+
+      <!-- 开源矩阵实机截图画廊（复用灯箱放大） -->
+      <div class="mt-5 grid gap-5 sm:grid-cols-3">
+        {
+          openSourceGallery.map((shot) => (
+            <figure class="group overflow-hidden rounded-xl border-2 border-ink bg-cream shadow-hard-sm transition-[transform,box-shadow] duration-150 hover:-translate-y-0.5 hover:shadow-hard">
+              <button
+                type="button"
+                data-lightbox-src={shot.src}
+                data-lightbox-title={shot.title}
+                data-lightbox-note={shot.note}
+                class="block w-full cursor-zoom-in overflow-hidden border-b-2 border-ink bg-ink text-left"
+              >
+                <img
+                  src={shot.src}
+                  alt={shot.title}
+                  loading="lazy"
+                  class="aspect-video w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                />
+              </button>
+              <figcaption class="p-3.5">
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="text-sm font-bold">{shot.title}</h3>
+                  <span class="shrink-0 rounded border-2 border-ink bg-accent px-1.5 py-0.5 font-mono text-[11px] font-bold text-accent-ink">
+                    {shot.tag}
+                  </span>
+                </div>
+                <p class="mt-1.5 text-xs leading-relaxed text-ink/75">{shot.note}</p>
+              </figcaption>
+            </figure>
+          ))
+        }
       </div>
     </section>
   </div>

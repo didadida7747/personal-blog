@@ -1,6 +1,54 @@
 {
-  "fetchedAt": "2026-09-07",
+  "fetchedAt": "2026-12-26",
   "repos": [
+    {
+      "name": "harness-classroom",
+      "description": "浏览器内真跑 Python Agent Harness 的交互式教学课堂（Pyodide 0.26.4 · 零依赖 · 85 项离线断言 · 步进回放与沙箱实验）",
+      "language": "Python",
+      "stars": 0,
+      "url": "https://github.com/didadida7747/harness-classroom",
+      "updatedAt": "2026-12-26"
+    },
+    {
+      "name": "agent-harness-lab",
+      "description": "纯 Python 标准库零依赖多智能体运行时内核 + 原生 ESM 四视图实时观测台（星图/螺旋/泳道/瀑布 · 原生 MCP · 73/73 测试全绿）",
+      "language": "Python",
+      "stars": 0,
+      "url": "https://github.com/didadida7747/agent-harness-lab",
+      "updatedAt": "2026-12-26"
+    },
+    {
+      "name": "agent-bench",
+      "description": "零依赖 Agent Harness 评测飞轮：9 任务 85 断言 + 5 组策略 A/B 记分牌 + AST 作用域精准变异自检（纯 Python 标准库）",
+      "language": "Python",
+      "stars": 0,
+      "url": "https://github.com/didadida7747/agent-bench",
+      "updatedAt": "2026-12-26"
+    },
+    {
+      "name": "knowledge-engine",
+      "description": "面向个人多源知识库的本地混合 RAG 引擎：SQLite WAL + ChromaDB + 向量化 BM25（8 万块 0.24ms）+ 交叉编码器重排 + FastAPI 引用问答",
+      "language": "Python",
+      "stars": 0,
+      "url": "https://github.com/didadida7747/knowledge-engine",
+      "updatedAt": "2026-12-26"
+    },
+    {
+      "name": "mard-bead-studio",
+      "description": "豆格工坊 — 纯前端 MARD 221 色拼豆图纸与满烫预览工作台（CIELAB 人眼色差合并 + 防串行施工视图）",
+      "language": "TypeScript",
+      "stars": 0,
+      "url": "https://github.com/didadida7747/mard-bead-studio",
+      "updatedAt": "2026-12-07"
+    },
+    {
+      "name": "personal-blog",
+      "description": "欢欢的个人博客（Astro + Tailwind v4 手写，含 /lab/ AI 作品与开源橱窗）",
+      "language": "Astro",
+      "stars": 0,
+      "url": "https://github.com/didadida7747/personal-blog",
+      "updatedAt": "2026-12-26"
+    },
     {
       "name": "hengxue",
       "description": "衡学 Study Balance — 学习管理应用（今日总览 / 任务 / 日历 / 负载 / 专注模式）",
@@ -16,14 +64,6 @@
       "stars": 0,
       "url": "https://github.com/didadida7747/STM32-EnvMonitor",
       "updatedAt": "2026-09-01"
-    },
-    {
-      "name": "personal-blog",
-      "description": "欢欢的个人博客（Astro + Tailwind v4 手写，学习版）",
-      "language": "Astro",
-      "stars": 0,
-      "url": "https://github.com/didadida7747/personal-blog",
-      "updatedAt": "2026-09-07"
     },
     {
       "name": "mizuki-blog",
